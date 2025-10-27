@@ -1,0 +1,49 @@
+# GDB Commands for Assembly Spinlock Demo
+# This file contains useful GDB commands for debugging the spinlock implementation
+
+# Set Intel syntax for assembly display
+set disassembly-flavor intel
+
+# Enable pretty printing
+set print pretty on
+
+# Set breakpoints on key functions
+break acquire_lock
+break release_lock
+break main
+
+# Display assembly code
+layout asm
+
+# Show registers
+layout regs
+
+# Commands to run after hitting breakpoints
+commands acquire_lock
+    echo Acquired lock breakpoint hit\n
+    info registers rax rbx rcx rdx
+    x/1b &lock_var
+    continue
+end
+
+commands release_lock
+    echo Release lock breakpoint hit\n
+    x/1b &lock_var
+    continue
+end
+
+# Useful commands for manual debugging:
+# info threads          - Show all threads
+# thread <num>          - Switch to thread <num>
+# stepi                 - Step one assembly instruction
+# nexti                 - Next assembly instruction
+# x/1b &lock_var        - Examine lock variable as byte
+# x/4x &shared_counter  - Examine shared counter as hex
+# info registers        - Show all registers
+# disassemble acquire_lock - Disassemble acquire_lock function
+# watch lock_var        - Watch lock variable for changes
+# rwatch lock_var       - Watch lock variable for reads
+# awatch lock_var       - Watch lock variable for read/write
+
+# Start the program
+run
